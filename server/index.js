@@ -38,8 +38,8 @@ app.get('*', (req, res) => {
   res.sendFile(join(distDir, 'index.html'))
 })
 
-app.listen(PORT, () => {
-  console.log(`Lucy's Recipes is running at http://localhost:${PORT}`)
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Lucy's Recipes is running at http://0.0.0.0:${PORT}`)
   readdir(distDir).catch(() => {
     console.warn('\n⚠  No /dist folder found. Run `npm run build` first.\n')
   })

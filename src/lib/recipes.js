@@ -1,14 +1,16 @@
 // Loads recipe data from a single JSON file: public/recipes.json
 //
 // That file is an array of recipes, each shaped like:
-//   { "id", "title", "category": "dinner" | "dessert" }
+//   { "id", "title", "category": "dinner" | "dessert" | "snacks",
+//     "titleJa"?: "..." }
 // The image and markdown filenames are derived from the id:
-//   image    -> /images/<id>.jpg
-//   markdown -> /recipes/<id>.md
-// (You can still override either by adding an "image" / "markdown" field.)
+//   image          -> /images/<id>.jpg
+//   markdown (en)  -> /recipes/<id>.md
+//   markdown (ja)  -> /recipes-jp/<id>-jp.md
+// (You can still override image/markdown by adding an "image"/"markdown" field.)
 //
 // To add a recipe: add an entry to recipes.json, then drop in <id>.jpg
-// and <id>.md.
+// and <id>.md (plus <id>-jp.md for the Japanese version).
 
 const base = import.meta.env.BASE_URL // respects Vite `base`, defaults to "/"
 
@@ -40,31 +42,38 @@ export async function getRecipe(id) {
   return recipe
 }
 
-export const MISSING_RECIPE_TEXT = 'The recipe for this meal is not yet available.'
-
-export async function getRecipeMarkdown(markdownFile) {
-  if (!markdownFile) return MISSING_RECIPE_TEXT
-
+// Fetch a text file from /public, or null if it isn't really there.
+async function fetchText(path) {
   let res
   try {
-    res = await fetch(`${base}recipes/${markdownFile}`)
+    res = await fetch(`${base}${path}`)
   } catch {
-    return MISSING_RECIPE_TEXT
+    return null
   }
-
-  if (!res.ok) return MISSING_RECIPE_TEXT
+  if (!res.ok) return null
 
   // A missing static file can fall through to the SPA's index.html (HTTP 200).
-  // Treat that — or any HTML response — as "no recipe file".
+  // Treat that — or any HTML response — as "no file".
   const contentType = res.headers.get('content-type') || ''
-  if (contentType.includes('text/html')) return MISSING_RECIPE_TEXT
+  if (contentType.includes('text/html')) return null
 
   const text = await res.text()
   if (text.trim().startsWith('<!doctype html') || text.trim().startsWith('<html')) {
-    return MISSING_RECIPE_TEXT
+    return null
   }
+  return text.trim() ? text : null
+}
 
-  return text.trim() ? text : MISSING_RECIPE_TEXT
+// Loads the recipe body markdown for the active language.
+// Japanese lives in /recipes-jp/<id>-jp.md; English in /recipes/<id>.md.
+// Falls back to English when a Japanese file isn't there yet.
+// Returns null if no markdown exists at all.
+export async function getRecipeMarkdown(recipe, lang = 'en') {
+  if (lang === 'ja') {
+    const ja = await fetchText(`recipes-jp/${recipe.id}-jp.md`)
+    if (ja) return ja
+  }
+  return fetchText(`recipes/${recipe.markdown}`)
 }
 
 export function imageUrl(image) {

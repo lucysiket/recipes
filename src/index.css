@@ -14,6 +14,7 @@
   --muted: #97807c; /* secondary text */
   --chrome: #f4d8d2; /* browser chrome bar */
   --line: #f0d3cd; /* hairline borders (pink-tinted) */
+  --blush-glow: 0 0 16px 7px rgba(226, 163, 154, 0.5); /* soft pink halo behind icons */
 
   /* type */
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -74,6 +75,40 @@ img {
   font-size: 0.78rem;
   letter-spacing: 0.5px;
   color: var(--muted);
+}
+
+/* ---------- Language toggle ---------- */
+.lang-toggle {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 0.9rem);
+  right: calc(env(safe-area-inset-right) + 0.9rem);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(64, 58, 56, 0.1);
+  cursor: pointer;
+  font-family: var(--label);
+  letter-spacing: 1.5px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  transition: border-color 0.2s ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--pink);
+}
+
+.lang-option.is-active {
+  color: var(--rose);
+}
+
+.lang-divider {
+  opacity: 0.4;
 }
 
 /* ---------- Header ---------- */
@@ -227,6 +262,11 @@ img {
   height: 84px;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.menu-button-dessert .menu-button-icon {
+  width: 96px;
+  height: 96px;
 }
 
 .menu-button-label {
@@ -572,10 +612,14 @@ img {
 
 /* single-column body (recipes without Ingredients/Method sections) */
 .recipe-body-single {
+  color: var(--ink);
+  max-width: 62ch;
+}
+
+/* a short note with no headings reads nicely as a lead-in line */
+.recipe-body-single > :first-child:last-child {
   font-size: 1.25rem;
   font-style: italic;
-  color: var(--ink);
-  max-width: 56ch;
 }
 
 /* ---------- Status messages ---------- */

@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import Header from './Header.jsx'
 import RecipeCard from './RecipeCard.jsx'
 import { getRecipesByCategory } from '../lib/recipes.js'
+import { useLang } from '../lib/i18n.jsx'
 
 const base = import.meta.env.BASE_URL
 
-// Shared gallery used by both the Dinner and Dessert pages.
+// Shared gallery used by the Dinner, Dessert and Snacks pages.
 export default function MenuPage({ category, title, subtitle }) {
+  const { t } = useLang()
   const [recipes, setRecipes] = useState([])
   const [status, setStatus] = useState('loading') // loading | ready | error
   const [error, setError] = useState(null)
@@ -36,13 +38,13 @@ export default function MenuPage({ category, title, subtitle }) {
       <Header subtitle={subtitle} />
 
       <p className="breadcrumb">
-        <Link to="/">recipes</Link>
+        <Link to="/">{t.breadcrumbRoot}</Link>
         <span className="sep">/</span>
-        {category}
+        {t.categoryLabel[category] ?? category}
       </p>
 
       <nav className="back-nav">
-        <Link to="/" className="back-link">Home</Link>
+        <Link to="/" className="back-link">{t.home}</Link>
       </nav>
 
       <div className="page-heading-row">
@@ -51,14 +53,14 @@ export default function MenuPage({ category, title, subtitle }) {
           src={`${base}icons/${category}.png`}
           alt=""
         />
-        <h1 className="page-heading">{title}</h1>
+        <h1 className="page-heading">{t.menuTitle[category] ?? title}</h1>
       </div>
       <hr className="page-heading-rule" />
 
-      {status === 'loading' && <p className="status">Loading recipes</p>}
+      {status === 'loading' && <p className="status">{t.loadingList}</p>}
       {status === 'error' && <p className="status status-error">{error}</p>}
       {status === 'ready' && recipes.length === 0 && (
-        <p className="status">No recipes here yet.</p>
+        <p className="status">{t.empty}</p>
       )}
 
       {status === 'ready' && recipes.length > 0 && (

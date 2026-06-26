@@ -2,138 +2,163 @@
   {
     "id": "cinnamon-rolls",
     "title": "Cinnamon Rolls",
-    "category": "dessert"
+    "category": "dessert",
+    "titleJa": "シナモンロール"
   },
   {
     "id": "poke-bowl-1",
     "title": "Poke bowl 1",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "ポキ丼 1"
   },
   {
     "id": "steak-garlic-bread-caesar-salad",
     "title": "Steak w/ garlic bread and caesar salad",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "ステーキ・ガーリックブレッド・シーザーサラダ"
   },
   {
     "id": "burgers-chips",
     "title": "Burgers and chips",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "ハンバーガーとフライドポテト"
   },
   {
     "id": "steak-chips",
     "title": "Steak and chips",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "ステーキとフライドポテト"
   },
   {
     "id": "garlic-chicken",
     "title": "Garlic chicken and rice",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "ガーリックチキンとライス"
   },
   {
     "id": "garlic-butter-pasta",
     "title": "Garlic butter pasta",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "ガーリックバターパスタ"
   },
   {
     "id": "marry-me-chicken-pasta",
     "title": "Marry me chicken pasta",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "鳥肉のパスタ"
   },
   {
     "id": "avocado-gochujang-toast",
     "title": "Avocado + Gochujang cheese toast",
-    "category": "snacks"
+    "category": "snacks",
+    "titleJa": "アボカドとコチュジャンのチーズトースト"
   },
   {
     "id": "salmon-tomato-pasta",
     "title": "Salmon tomato pasta",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "鮭とトマトのパスタ"
   },
   {
     "id": "carrot-cake",
     "title": "Carrot cake",
-    "category": "dessert"
+    "category": "dessert",
+    "titleJa": "キャロットケーキ"
   },
   {
     "id": "beef-tomato-udon",
     "title": "Beef tomato udon",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "牛肉とトマトのうどん"
   },
   {
     "id": "fruit-1",
     "title": "Fruit 1",
-    "category": "dessert"
+    "category": "dessert",
+    "titleJa": "果物 1"
   },
   {
     "id": "fruit-2",
     "title": "Fruit 2",
-    "category": "dessert"
+    "category": "dessert",
+    "titleJa": "果物 2"
   },
   {
     "id": "poke-bowl-2",
     "title": "Poke bowl 2",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "ポキ丼 2"
   },
   {
     "id": "prosciutto-rocket-plate",
     "title": "Prosciutto rocket plate",
-    "category": "snacks"
+    "category": "snacks",
+    "titleJa": "生ハムとルッコラ"
   },
   {
     "id": "chorizo-rissoto",
     "title": "Chorizo risotto",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "チョリソのリゾット"
   },
   {
     "id": "beef-rice",
     "title": "Beef and rice",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "牛丼"
   },
   {
     "id": "salmon-bowl",
     "title": "Salmon bowl",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "鮭とごはん"
   },
   {
     "id": "naan",
     "title": "Beef naans",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "ビーフナン"
   },
   {
     "id": "gnocci-ceasar",
     "title": "Gnocci with caesar salad",
-    "category": "dinner"
+    "category": "dinner",
+    "titleJa": "ニョッキとシーザーサラダ"
   },
   {
     "id": "brownies",
     "title": "Brownies",
-    "category": "dessert"
+    "category": "dessert",
+    "titleJa": "ブラウニー"
   },
   {
     "id": "prawn-cocktail",
     "title": "Prawn cocktail",
-    "category": "snacks"
+    "category": "snacks",
+    "titleJa": "エビカクテル"
   },
   {
     "id": "foccacia",
     "title": "Tomato foccacia",
-    "category": "snacks"
+    "category": "snacks",
+    "titleJa": "トマトのフォカッチャ"
   },
   {
     "id": "ice-cream",
     "title": "Chocolate chip ice cream",
-    "category": "dessert"
+    "category": "dessert",
+    "titleJa": "アイスクリーム"
   },
   {
     "id": "cheeseboard",
     "title": "Cheeseboard",
-    "category": "snacks"
+    "category": "snacks",
+    "titleJa": "チーズボード"
   },
   {
     "id": "charceuterie-crisps",
     "title": "Charceuterie crisps",
-    "category": "snacks"
+    "category": "snacks",
+    "titleJa": "シャルキュトリのクリスプ"
   }
 ]
-
-
